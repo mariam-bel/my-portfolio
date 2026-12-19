@@ -88,5 +88,5 @@ npm run start
 
 ## Contacto
 
-- LinkedIn: https://www.linkedin.com/in/meriem-belhadj-
+- LinkedIn: https://www.linkedin.com/in/meriem-el-boutrouki
 - GitHub: https://github.com/mariam-bel

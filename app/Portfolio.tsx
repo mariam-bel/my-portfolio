@@ -127,7 +127,7 @@ export default function Portfolio() {
                 <a href="mailto:merimarabel@gmail.com" className="inline-flex items-center gap-2 rounded-xl bg-sky-400 px-6 py-3 text-sm font-semibold text-slate-950 transition hover:bg-sky-300">
                   <Mail className="h-4 w-4" /> Escribirme
                 </a>
-                <a href="https://www.linkedin.com/in/meriem-belhadj-" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-xl border border-white/20 px-6 py-3 text-sm font-semibold text-white transition hover:bg-white/10">
+                <a href="https://www.linkedin.com/in/meriem-el-boutrouki" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-xl border border-white/20 px-6 py-3 text-sm font-semibold text-white transition hover:bg-white/10">
                   <LinkedInIcon className="h-4 w-4" /> LinkedIn
                 </a>
                 <a href="https://github.com/mariam-bel" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-xl border border-white/20 px-6 py-3 text-sm font-semibold text-white transition hover:bg-white/10">

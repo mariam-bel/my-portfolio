@@ -109,7 +109,7 @@ export default function Portfolio() {
                 <CardItem as="ul" translateZ={30} className="mt-6 grid w-full gap-3 text-base text-slate-300 sm:grid-cols-2">
                   <li>Rediseño de la web corporativa</li>
                   <li>Desarrollo del CRM interno (Angular y Django)</li>
-                  <li>Aplicación de servicio técnico para mantenimientos e incidencias</li>
+                  <li>Más de 600 tests automatizados y CI con GitHub Actions</li>
                   <li>Automatización de tareas internas</li>
                 </CardItem>
               </CardBody>

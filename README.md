@@ -2,7 +2,7 @@
 
 Web personal de una sola página donde reúno mi experiencia y mis proyectos como desarrolladora de aplicaciones multiplataforma. Está hecha con Next.js, TypeScript y CSS, sin librerías de interfaz.
 
-**Demo:** https://TU_URL.vercel.app
+**Demo:** https://my-portfolio-pied-seven-41.vercel.app/
 
 <!-- Añade aquí una captura: ![Captura del portfolio](public/captura.png) -->
 

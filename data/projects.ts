@@ -21,23 +21,12 @@ export const projects: Project[] = [
     repoUrl: "https://github.com/mariam-bel/Demo-CRM",
   },
   {
-    id: "open-flight-tracker",
-    title: "Seguimiento de vuelos con datos abiertos",
+    id: "flight-tracker",
+    title: "Flight Tracker: vuelos en tiempo real",
     description:
-        "Aplicación para consultar y visualizar rutas, estados y trayectorias aéreas a partir de fuentes de datos abiertos.",
-    image:
-        "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1200&q=80",
-    tags: ["Python", "Datos abiertos", "Aviación"],
-    repoUrl: "https://github.com/mariam-bel",
-  },
-  {
-    id: "technical-service-app",
-    title: "Aplicación de servicio técnico",
-    description:
-        "Gestión de mantenimientos preventivos, incidencias y partes de asistencia técnica en planta y laboratorio.",
-    image:
-        "https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=1200&q=80",
-    tags: ["Angular", "Django", "Incidencias"],
-    company: "Herascientific",
+        "Mapa con los vuelos activos en todo el mundo a partir de la API de OpenSky Network, con autenticación OAuth2. Una API REST en Django guarda y sirve los vuelos, probada con tests y mocks, y un frontend en React los dibuja en el mapa con filtro por país y refresco automático.",
+    image: "/projects/flight-tracker.webp",
+    tags: ["Python", "Django", "React", "Leaflet", "API REST"],
+    repoUrl: "https://github.com/mariam-bel/Flight-Tracker",
   },
 ];

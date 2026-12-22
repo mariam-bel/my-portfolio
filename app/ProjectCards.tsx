@@ -6,8 +6,9 @@ import { GitHubIcon } from "@/components/ui/SocialIcons";
 import { CardBody, CardContainer, CardItem } from "@/components/ui/3d-card-effect";
 import { CompanyLogo } from "@/components/CompanyLogo";
 import type { Project } from "../data/projects";
+import type { Dictionary } from "@/data/i18n";
 
-export default function ProjectCards({ projects }: { projects: Project[] }) {
+export default function ProjectCards({ projects, labels }: { projects: Project[]; labels: Dictionary["projects"] }) {
     const allTags = useMemo(() => Array.from(new Set(projects.flatMap((p) => p.tags))), [projects]);
     const [filter, setFilter] = useState<string | null>(null);
     const shown = filter ? projects.filter((p) => p.tags.includes(filter)) : projects;
@@ -21,9 +22,9 @@ export default function ProjectCards({ projects }: { projects: Project[] }) {
 
     return (
         <>
-            <div className="mb-10 flex flex-wrap gap-2" role="group" aria-label="Filtrar por tecnología">
+            <div className="mb-10 flex flex-wrap gap-2" role="group" aria-label={labels.filter}>
                 <button type="button" className={chip(filter === null)} aria-pressed={filter === null} onClick={() => setFilter(null)}>
-                    Todos
+                    {labels.all}
                 </button>
                 {allTags.map((t) => (
                     <button key={t} type="button" className={chip(filter === t)} aria-pressed={filter === t} onClick={() => setFilter(filter === t ? null : t)}>
@@ -44,7 +45,7 @@ export default function ProjectCards({ projects }: { projects: Project[] }) {
                                         {p.company ? (
                                             <CompanyLogo name={p.company} className="h-7 w-7" />
                                         ) : (
-                                            <span className="rounded-full border border-white/15 px-3 py-1 text-sm text-slate-300">Proyecto personal</span>
+                                            <span className="rounded-full border border-white/15 px-3 py-1 text-sm text-slate-300">{labels.personal}</span>
                                         )}
                                     </CardItem>
                                     <CardItem as="h3" translateZ={70} className="font-display text-3xl font-bold leading-tight text-white sm:text-4xl">
@@ -69,12 +70,12 @@ export default function ProjectCards({ projects }: { projects: Project[] }) {
                                         <div className="flex flex-wrap gap-3">
                                             {p.demoUrl && (
                                                 <CardItem as="a" href={p.demoUrl} target="_blank" rel="noreferrer" translateZ={60} className="inline-flex items-center gap-1.5 rounded-xl bg-sky-400 px-5 py-2.5 text-sm font-semibold text-slate-950 hover:bg-sky-300">
-                                                    Ver proyecto <ArrowUpRight className="h-4 w-4" />
+                                                    {labels.view} <ArrowUpRight className="h-4 w-4" />
                                                 </CardItem>
                                             )}
                                             {p.repoUrl && (
                                                 <CardItem as="a" href={p.repoUrl} target="_blank" rel="noreferrer" translateZ={60} className="inline-flex items-center gap-1.5 rounded-xl border border-white/20 px-5 py-2.5 text-sm font-semibold text-white hover:bg-white/10">
-                                                    <GitHubIcon className="h-4 w-4" /> Repositorio
+                                                    <GitHubIcon className="h-4 w-4" /> {labels.repo}
                                                 </CardItem>
                                             )}
                                         </div>

@@ -2,6 +2,7 @@
 
 import { useLayoutEffect, useState } from "react";
 import { Plane } from "lucide-react";
+import type { Dictionary } from "@/data/i18n";
 import { CardBody, CardContainer, CardItem } from "@/components/ui/3d-card-effect";
 
 const POOL = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
@@ -39,22 +40,15 @@ function Flap({ text, delay = 0, color }: { text: string; delay?: number; color?
     );
 }
 
-const rows = [
-    { code: "HS-01", dest: "HERASCIENTIFIC", info: "Web corporativa, CRM y automatización · Angular, Django", status: "EN PLANTILLA" },
-    { code: "ED-02", dest: "EPSUM", info: "Desarrollo de Aplicaciones Multiplataforma · 2024–2026", status: "ESTUDIOS" },
-    { code: "FT-03", dest: "VUELOS", info: "Seguimiento con datos abiertos · Python", status: "PROYECTO" },
-    { code: "MD-04", dest: "MADRID", info: "Prácticas y ofertas como desarrolladora", status: "ABIERTA", color: "#6ee7b7" },
-];
-
-export default function DeparturesBoard() {
+export default function DeparturesBoard({ t }: { t: Dictionary["board"] }) {
     return (
         <CardContainer containerClassName="w-full py-0" className="w-full">
             <CardBody className="group/card relative w-full rounded-[2rem] border border-white/10 bg-gradient-to-br from-white/[0.07] to-white/[0.02] p-5 shadow-2xl shadow-black/50 backdrop-blur-xl sm:p-8">
                 <div className="glare pointer-events-none absolute inset-0 rounded-[inherit] opacity-0 transition-opacity group-hover/card:opacity-100" />
                 <CardItem translateZ={40} className="mb-2 flex w-full items-center gap-2 text-sm text-slate-300">
-                    <Plane className="h-4 w-4 text-amber-300" /> Salidas desde Madrid
+                    <Plane className="h-4 w-4 text-amber-300" /> {t.title}
                 </CardItem>
-                {rows.map((r, i) => (
+                {t.rows.map((r, i) => (
                     <CardItem key={r.code} translateZ={30 + i * 10} className="w-full">
                         <div className="flex flex-wrap items-center gap-x-5 gap-y-3 border-t border-white/10 py-4 text-base sm:text-xl">
                             <Flap text={r.code} delay={i * 250} />

@@ -1,3 +1,5 @@
+import type { Lang } from "./i18n";
+
 export interface Project {
   id: string;
   title: string;
@@ -9,7 +11,7 @@ export interface Project {
   repoUrl?: string;
 }
 
-export const projects: Project[] = [
+const es: Project[] = [
   {
     id: "crm-core",
     title: "CRM Core: CRM para equipos comerciales",
@@ -30,3 +32,22 @@ export const projects: Project[] = [
     repoUrl: "https://github.com/mariam-bel/Flight-Tracker",
   },
 ];
+
+const english: Record<string, Partial<Project>> = {
+  "crm-core": {
+    title: "CRM Core: a CRM for sales teams",
+    description:
+        "It started as the internal CRM I built at Herascientific, along with the automation of its operational tasks, and I later turned it into a product any company can configure. From lead to invoice, with visit routes on the map, targets per sales rep, expenses, time tracking and real-time chat. Multi-tenant, in Spanish and English, with a live demo.",
+  },
+  "flight-tracker": {
+    title: "Flight Tracker: real-time flights",
+    description:
+        "A map of active flights around the world using the OpenSky Network API, with OAuth2 authentication. A Django REST API stores and serves the flights, covered by tests and mocks, and a React frontend draws them on the map with a country filter and auto-refresh.",
+    tags: ["Python", "Django", "React", "Leaflet", "REST API"],
+  },
+};
+
+export const projects: Record<Lang, Project[]> = {
+  es,
+  en: es.map((p) => ({ ...p, ...english[p.id] })),
+};

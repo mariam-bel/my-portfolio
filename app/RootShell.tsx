@@ -1,5 +1,5 @@
-import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import type { Lang } from "@/data/i18n";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -12,15 +12,10 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-export const metadata: Metadata = {
-  title: "Meriem El Boutrouki · Desarrolladora multiplataforma",
-  description: "Portfolio de Meriem El Boutrouki: Angular, Django, Python y datos abiertos de vuelos.",
-};
-
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootShell({ lang, children }: { lang: Lang; children: React.ReactNode }) {
   return (
     <html
-      lang="es"
+      lang={lang}
       className={`${geistSans.variable} ${geistMono.variable} dark h-full antialiased`}
     >
     <head>
